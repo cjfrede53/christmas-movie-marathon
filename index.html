@@ -12,9 +12,8 @@
 #startWith label{align-items:flex-start;line-height:1.35}
 #startWith input{flex:none}
 /* Report buttons under the stats */
-.report{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.report button{padding:12px 18px;border-radius:4px;font-weight:650;background:#fff;color:#c8102e}
-.report button:hover{background:#ffe9ec}
+.hero button{padding:12px 18px;border-radius:4px;font-weight:650;background:#fff;color:#c8102e}
+.hero button:hover{background:#ffe9ec}
 </style>
 </head>
 <body>
@@ -39,4 +38,29 @@
 <p class="missing" id="missing" hidden></p>
 <footer><div class="links"><button id="rename">Change name</button><button id="backup">Back up or import</button><button id="share">Copy link for a friend</button></div>
 <p>Your list is saved in this browser only. Anyone you send the link to starts their own.</p>
-<p>Runtimes for movies you add come from <a href="https://www.wikidata.org/">Wikidat
+<p>Runtimes for movies you add come from <a href="https://www.wikidata.org/">Wikidata</a>.</p></footer>
+</section>
+</main>
+<dialog class="dialog" id="welcome"><form id="welcomeForm">
+<div class="intro"><h2>Create a Dashboard to Track your Holiday Movies!</h2>
+<p class="help">Check off each movie as you go, rate them, and see your stats!</p></div>
+<h2 id="welcomeTitle">Whose marathon is it?</h2>
+<label class="field">Your name<input id="nameInput" maxlength="30" autocomplete="given-name" required></label>
+<fieldset id="startWith"><legend>How would you like to start your dashboard?</legend>
+<label><input type="radio" name="start" value="classics" checked> <span>Start with a list of 26 movies (like Elf, Home Alone, Die Hard, etc.) carefully crafted from Matt’s Official Spreadsheet™</span></label>
+<label><input type="radio" name="start" value="empty"> <span>Start with an empty list and build my own!</span></label></fieldset>
+<div class="actions"><button class="primary" id="welcomeGo">Start my marathon</button></div>
+</form></dialog>
+<dialog class="dialog" id="importer"><form id="importForm"><h2>Back up or import</h2><p class="help">Copy your list to save it or move it to another device. To bring one in, paste it below. Movies already on your list are updated.</p>
+<div class="links"><button type="button" class="secondary" id="copyList">Copy my list</button></div>
+<label class="field">Paste a list<textarea id="importText" rows="7" required placeholder="- [x] Elf 9/10&#10;- [ ] Die Hard"></textarea></label>
+<div class="actions"><button type="button" class="secondary" id="closeImport">Close</button><button class="primary">Import</button></div></form></dialog>
+<div class="notice" id="notice" hidden role="status"><span id="noticeText"></span><button id="undo" hidden>Undo</button></div>
+<script src="runtimes.js" defer></script>
+<script src="app.js" defer></script>
+<script src="report.js" defer></script>
+<script>
+// Move the report buttons up under the stats
+addEventListener('DOMContentLoaded',()=>document.querySelector('.stats').after(document.getElementById('report').parentNode));
+</script>
+</body></html>
