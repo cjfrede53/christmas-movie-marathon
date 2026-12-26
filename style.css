@@ -107,3 +107,31 @@ fieldset input{width:20px;height:20px;accent-color:var(--red);margin:0}
   .rating{grid-column:3/5;grid-row:2;width:84px;justify-self:end}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Flat candy cane stripes with blinking marquee bulbs */
+.sheet{--rail:20px;--step:26px}
+.sheet:before,.sheet:after{
+  background:
+    radial-gradient(circle,#fff1b8 0 5.5px,#ffc93c 6px 7px,transparent 7.5px) var(--side) 0/var(--rail) calc(var(--step)*2) repeat-y,
+    radial-gradient(circle,#b5563f 0 6px,transparent 6.5px) var(--side) 0/var(--rail) var(--step) repeat-y,
+    linear-gradient(#6b0717,#6b0717) var(--side) 0/var(--rail) 100% no-repeat,
+    repeating-linear-gradient(var(--tilt),#c8102e 0 22px,#fff 22px 44px);
+  animation:marquee 1.4s steps(1) infinite}
+.sheet:before{--side:100%;--tilt:45deg}
+.sheet:after{--side:0%;--tilt:-45deg}
+@keyframes marquee{
+  0%{background-position:var(--side) calc(var(--step)*-.5),var(--side) 0,var(--side) 0,0 0}
+  50%{background-position:var(--side) calc(var(--step)*.5),var(--side) 0,var(--side) 0,0 0}
+}
+.cane{filter:none}
+.cane-base{stroke:#fff}
+.cane-stripe{stroke:#8f0a20}
+@media(max-width:620px){
+  .sheet{--col:22px;--rail:14px;--step:20px;width:calc(100% - 44px)}
+  .hero:before{left:-22px;right:-22px}
+  .sheet:before,.sheet:after{background:
+    radial-gradient(circle,#ffd766 0 4.5px,transparent 5px) var(--side) 0/var(--rail) calc(var(--step)*2) repeat-y,
+    radial-gradient(circle,#b5563f 0 4.5px,transparent 5px) var(--side) 0/var(--rail) var(--step) repeat-y,
+    linear-gradient(#6b0717,#6b0717) var(--side) 0/var(--rail) 100% no-repeat,
+    repeating-linear-gradient(var(--tilt),#c8102e 0 8px,#fff 8px 16px)}
+}
