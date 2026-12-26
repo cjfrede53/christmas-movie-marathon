@@ -29,9 +29,19 @@
 <p>Runtimes for movies you add come from <a href="https://www.wikidata.org/">Wikidata</a>.</p></footer>
 </section>
 </main>
-<dialog class="dialog" id="welcome"><form id="welcomeForm"><h2 id="welcomeTitle">Whose marathon is it?</h2><label class="field">Name<input id="nameInput" maxlength="30" autocomplete="given-name" required></label>
-<fieldset id="startWith"><legend>Start with</legend><label><input type="radio" name="start" value="classics" checked> 26 Christmas movies</label><label><input type="radio" name="start" value="empty"> An empty list</label></fieldset>
-<div class="actions"><button class="primary" id="welcomeGo">Start my marathon</button></div></form></dialog>
+<dialog class="dialog" id="welcome"><form id="welcomeForm">
+<fieldset id="startWith" style="margin-bottom:22px">
+<h2 style="font-size:36px;margin-bottom:12px">Create a Dashboard to Track your Holiday Movies!</h2>
+<p class="help" style="margin-bottom:12px">Check off each movie as you go, rate them, and see your stats!</p>
+<p class="help" style="margin-bottom:14px">How would you like to start your dashboard?</p>
+<div role="radiogroup" aria-labelledby="startLabel"><strong id="startLabel">Start my dashboard with</strong>
+<label><input type="radio" name="start" value="classics" checked style="flex:none"> <span>26 Christmas movies crafted carefully from Matt’s Official Spreadsheet™</span></label>
+<label><input type="radio" name="start" value="empty" style="flex:none"> <span>Start with an empty list and build my own!</span></label></div>
+</fieldset>
+<h2 id="welcomeTitle" style="font-size:28px;margin-bottom:12px">Whose marathon is it?</h2>
+<label class="field">Name<input id="nameInput" maxlength="30" autocomplete="given-name" required></label>
+<div class="actions"><button class="primary" id="welcomeGo">Start my marathon</button></div>
+</form></dialog>
 <dialog class="dialog" id="importer"><form id="importForm"><h2>Back up or import</h2><p class="help">Copy your list to save it or move it to another device. To bring one in, paste it below. Movies already on your list are updated.</p>
 <div class="links"><button type="button" class="secondary" id="copyList">Copy my list</button></div>
 <label class="field">Paste a list<textarea id="importText" rows="7" required placeholder="- [x] Elf 9/10&#10;- [ ] Die Hard"></textarea></label>
