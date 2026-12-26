@@ -1,10 +1,8 @@
-# Merry Movie Marathon
+# Movie Marathon
 
-A dependency-free HTML, CSS, and JavaScript starter for a Christmas movie tracker.
+A Christmas movie checklist anyone can use. Enter your name, check off movies, rate them out of 10, and see movies watched, movies left, average rating and minutes watched.
 
 ## Run locally
-
-Unzip the folder, then open index.html in your browser, or run a local development server from the folder:
 
 ```sh
 python3 -m http.server 8000
@@ -12,18 +10,20 @@ python3 -m http.server 8000
 
 Open http://localhost:8000.
 
+## How it works
+
+- **No backend.** Each person's name and list are saved in their own browser with localStorage.
+- **Runtimes.** The 26 starting movies have runtimes built in. When you add another movie, `runtimes.js` looks it up on Wikidata, which needs no API key. You can edit any runtime by hand.
+
 ## Files
 
-- index.html: page structure and forms
-- style.css: candy cane theme and responsive layout
-- posters.js: original poster drawings, poster colors, and which movie gets which drawing
-- app.js: movie data, string lights, ratings, search, filters, editing, import/export
-- pillar.svg, garland.svg: the candy cane columns and evergreen garland
-- fonts/: League Gothic and Inter Tight (both SIL Open Font License)
-
-The starting list is seedNames and seed in app.js. Changes are saved in localStorage, so each browser keeps its own list. There is no backend or build step.
+- `index.html`: page structure and forms
+- `style.css`: candy cane theme and responsive layout
+- `app.js`: starting list, checklist, stats, string lights, import and export
+- `runtimes.js`: the Wikidata lookup
+- `pillar.svg`, `garland.svg`: candy cane columns and evergreen garland
+- `fonts/`: Mountains of Christmas (Apache License 2.0) and Inter Tight (SIL Open Font License)
 
 ## Deploy to GitHub Pages
 
-1. Push these files to the main branch of a public repo, with index.html at the top level.
-2. Open Settings > Pages, choose Deploy from a branch, then main and / (root).
+Push to `main`, then choose Settings > Pages > Deploy from a branch > main, / (root).
